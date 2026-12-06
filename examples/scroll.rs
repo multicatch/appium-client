@@ -24,12 +24,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (width, height) = client.get_window_size().await?;
 
     // This is the horizontal center, it will be our x for swipe.
-    let horizontal_center = (width / 2) as i64;
+    let horizontal_center = (width / 2) as f64;
 
     // The swipe will start at 80% of screen height, and end at 20% of screen height.
     // So we will swipe UP through most of the screen.
-    let almost_top = (height as f64 * 0.2) as i64;
-    let almost_bottom = (height as f64 * 0.8) as i64;
+    let almost_top = height as f64 * 0.2;
+    let almost_bottom = height as f64 * 0.8;
 
     let swipe_down = TouchActions::new("finger".to_string())
         // position the finger first

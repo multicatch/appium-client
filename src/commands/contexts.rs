@@ -26,11 +26,7 @@ pub trait SupportsContextSwitching: AppiumClientTrait {
         )).await?;
 
         let value: Option<String> = serde_json::from_value(value)?;
-        Ok(value.and_then(|v| if v != "null" {
-            Some(v)
-        } else {
-            None
-        }))
+        Ok(value.filter(|v| v != "null"))
     }
 
     async fn available_contexts(&self) -> Result<Vec<String>, CmdError> {

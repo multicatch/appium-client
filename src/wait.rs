@@ -103,11 +103,11 @@ use crate::find::{AppiumFind, By};
 use async_trait::async_trait;
 
 pub trait AppiumWait {
-    fn appium_wait(&self) -> Wait;
+    fn appium_wait(&self) -> Wait<'_>;
 }
 
 impl AppiumWait for Client {
-    fn appium_wait(&self) -> Wait {
+    fn appium_wait(&self) -> Wait<'_> {
         Wait {
             client: self,
             timeout: Duration::from_secs(30),
@@ -200,7 +200,7 @@ trait AppiumWaitOnSelector<T> where Self: Sized {
     }
 
     /// Returns wait parameters
-    fn get_wait(&self) -> &Wait;
+    fn get_wait(&self) -> &Wait<'_>;
 
     /// Logic for locating the target.
     async fn locate(&self) -> Result<Option<T>, CmdError>;
@@ -227,7 +227,7 @@ struct WaitOnMultiple<'a>(WaitSelector<'a>);
 
 #[async_trait]
 impl<'a> AppiumWaitOnSelector<Element> for WaitOnSingle<'a> {
-    fn get_wait(&self) -> &Wait {
+    fn get_wait(&self) -> &Wait<'_> {
         &self.0.wait
     }
 
@@ -238,7 +238,7 @@ impl<'a> AppiumWaitOnSelector<Element> for WaitOnSingle<'a> {
 
 #[async_trait]
 impl<'a> AppiumWaitOnSelector<Vec<Element>> for WaitOnMultiple<'a> {
-    fn get_wait(&self) -> &Wait {
+    fn get_wait(&self) -> &Wait<'_> {
         &self.0.wait
     }
 
